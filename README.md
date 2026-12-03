@@ -1,8 +1,10 @@
 # Gakumas-Wallpaper轻量版
 
+本项目是 [Gakumas-Wallpaper](https://github.com/YuHkino/Gakumas-Wallpaper) 的独立轻量版。
+
 此独立版本使用 1440 px WebP 封面和 320 kbps MP3 音频。歌曲 ID、同步歌词、界面和播放功能沿用原项目。
 
-基于 OriginalCube 的网页壁纸制作的学园偶像大师主题播放器，沿用 React 18、Create React App 和 Tailwind CSS。界面保留中央封面、右侧歌单、时钟、播放控件和原有图标动画。角色名单取自学园偶像大师官网角色页，收录 14 位偶像，曲库共 67 首歌曲。[官方角色页](https://gakuen.idolmaster-official.jp/idol/) · [更新记录](./CHANGELOG.md)
+基于 Lance Miraflor（OriginalCube）的 [Bocchi-Wallpaper](https://github.com/OriginalCube/Bocchi-Wallpaper) 制作的学园偶像大师主题播放器，沿用 React 18、Create React App 和 Tailwind CSS。界面保留中央封面、右侧歌单、时钟、播放控件和原有图标动画。角色名单取自学园偶像大师官网角色页，收录 14 位偶像，曲库共 67 首歌曲。[官方角色页](https://gakuen.idolmaster-official.jp/idol/) · [更新记录](./CHANGELOG.md)
 
 ## 安装、运行和构建
 
