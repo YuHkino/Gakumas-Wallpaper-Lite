@@ -1,9 +1,11 @@
 import React from "react";
 import Optionbar, { SettingsIcon } from "./Optionbar";
 import CopyrightCredits from "./CopyrightCredits";
+import usePanelPresence from "../usePanelPresence";
 
 const Navigation = (props) => {
   const [activate, setActivate] = React.useState(false);
+  const optionsPanel = usePanelPresence(activate);
   const [aboutOpen, setAboutOpen] = React.useState(false);
   const aboutTrigger = React.useRef(null);
   const menuId = React.useId();
@@ -26,8 +28,9 @@ const Navigation = (props) => {
       >
         <SettingsIcon name="settings" />
       </button>
-      {activate ? (
+      {optionsPanel.present ? (
         <Optionbar
+          panelProps={optionsPanel.panelProps}
           id={menuId}
           uiVolume={props.uiVolume}
           playerHandler={props.playerHandler}

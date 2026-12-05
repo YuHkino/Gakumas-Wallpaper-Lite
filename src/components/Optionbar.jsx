@@ -39,11 +39,12 @@ export default function Optionbar(props) {
   };
 
   return (
-    <div className="optionBar wallpaper-panel" id={props.id} role="group" aria-label="显示选项">
+    <div className="optionBar wallpaper-panel" id={props.id} role="group" aria-label="显示选项" {...props.panelProps}>
       {items.filter(([, , action]) => action).map(([icon, label, action, buttonProps]) => (
         <button
           type="button"
           className="optionIcon"
+          data-icon={icon}
           aria-label={label}
           title={label}
           onClick={() => activate(action)}

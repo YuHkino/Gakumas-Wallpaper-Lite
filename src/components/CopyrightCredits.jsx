@@ -1,4 +1,5 @@
 import React from "react";
+import usePanelPresence from "../usePanelPresence";
 import project from "../../package.json";
 
 const links = {
@@ -96,6 +97,8 @@ export default function CopyrightCredits({ language, onClose }) {
   const defaultLanguage = locale === "zh" ? "zh-CN" : locale;
   const displayLanguage = selectedLanguage ?? (Object.hasOwn(copy, defaultLanguage) ? defaultLanguage : "en");
   const text = copy[displayLanguage];
+  const [closing, setClosing] = React.useState(false);
+  const { present } = usePanelPresence(!closing);
   const dialog = React.useRef(null);
   const closeButton = React.useRef(null);
 
@@ -109,12 +112,15 @@ export default function CopyrightCredits({ language, onClose }) {
     closeButton.current.focus();
   }, []);
 
-  const close = () => {
+  React.useLayoutEffect(() => {
+    if (present) return;
     const element = dialog.current;
     if (typeof element.close === "function") element.close();
     else element.removeAttribute("open");
     onClose();
-  };
+  }, [present, onClose]);
+
+  const close = () => setClosing(true);
 
   return (
     <dialog
@@ -122,6 +128,7 @@ export default function CopyrightCredits({ language, onClose }) {
       className="copyright-credits-dialog"
       aria-labelledby="copyright-credits-heading"
       aria-modal="true"
+      data-panel-closing={closing ? "" : undefined}
       lang={displayLanguage}
       onCancel={(event) => { event.preventDefault(); close(); }}
       onKeyDown={(event) => {

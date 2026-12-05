@@ -62,15 +62,13 @@ const Lyrics = (props) => {
     </div>
 
   return (
-    <div className="lrc-container wallpaper-panel">
-      <MultipleLrc
-        className="lrc"
-        lrcs={lyrics}
-        lineRenderer={lineRenderer}
-        currentMillisecond={currentTime}
-        recoverAutoScrollSingal={signal}
-      />
-    </div>
+    <MultipleLrc
+      className="lrc"
+      lrcs={lyrics}
+      lineRenderer={lineRenderer}
+      currentMillisecond={currentTime}
+      recoverAutoScrollSingal={signal}
+    />
   );
 };
 

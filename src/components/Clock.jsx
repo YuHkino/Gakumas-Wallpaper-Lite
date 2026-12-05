@@ -38,6 +38,7 @@ const Clock = (props) => {
   return (
     <p
       className={`wallpaper-clock p-8 leading-none absolute opacity-80 overflow-visible`}
+      {...props.panelProps}
       style={{
         fontSize: `${mainSize * props.textSize}rem`,
         top: "79vh",

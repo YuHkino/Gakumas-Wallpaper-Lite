@@ -11,6 +11,7 @@ import LyricsDisplay from "./LyricsDisplay";
 import { convertWPEColorToCSS } from "./helpers";
 import Lyrics from "./components/Lyrics";
 import util from "util";
+import usePanelPresence from "./usePanelPresence";
 
 const pagesPreview = process.env.REACT_APP_PAGES_PREVIEW === "true";
 
@@ -41,7 +42,12 @@ const Main = () => {
   const [audio] = React.useState(() => pagesPreview ? null : new Audio());
   const audioRef = React.useRef(audio);
   const song = songsById.get(songId);
-  const showLyrics = hasLyrics === "true" && (song.lyrics?.original || song.lyrics?.romanized);
+  const hasSongLyrics = Boolean(song.lyrics?.original || song.lyrics?.romanized);
+  const spectrumPanel = usePanelPresence(!pagesPreview && audioVis === "true");
+  const playlistPanel = usePanelPresence(playlist === "true");
+  const clockPanel = usePanelPresence(clock === "true");
+  const playerPanel = usePanelPresence(player === "true");
+  const lyricsPanel = usePanelPresence(hasLyrics === "true" && hasSongLyrics);
   const visibleSongs = React.useMemo(
     () => getPlaylistSongs(mode, songList, idolId),
     [mode, songList, idolId],
@@ -253,18 +259,25 @@ const Main = () => {
   return (
     <div
       className="Main"
-      style={{ backgroundColor, "--song-background": backgroundColor, "--song-accent": lineColor }}
+      style={{
+        backgroundColor,
+        "--song-background": backgroundColor,
+        "--song-accent": lineColor,
+        "--wallpaper-text-scale": textSize,
+      }}
     >
-      {!pagesPreview && audioVis === "true" ? (
-        <AudioVisualizer lineColor={lineColor} />
-      ) : null}
-      <img
-        className="mainImage"
-        src={getCoverUrl(song.coverPath, pagesPreview)}
-        onLoad={pagesPreview ? preloadAdjacentCovers : undefined}
-        alt=""
-        style={{ boxShadow: "1px 1px 12px #150625" }}
-      />
+      <div className="cover-stage">
+        {spectrumPanel.present && (
+          <AudioVisualizer lineColor={lineColor} panelProps={spectrumPanel.panelProps} />
+        )}
+        <img
+          className="mainImage"
+          src={getCoverUrl(song.coverPath, pagesPreview)}
+          onLoad={pagesPreview ? preloadAdjacentCovers : undefined}
+          alt=""
+          style={{ boxShadow: "1px 1px 12px #150625" }}
+        />
+      </div>
       <Navigation
         language={language}
         uiVolume={uiVolume}
@@ -275,8 +288,9 @@ const Main = () => {
         visualizerHandler={pagesPreview ? undefined : visualizerHandler}
         lyricsHandler={lyricsHandler}
       />
-      {playlist === "true" ? (
+      {playlistPanel.present ? (
         <Playlist
+          panelProps={playlistPanel.panelProps}
           textSize={textSize}
           uiVolume={uiVolume}
           song={song}
@@ -293,16 +307,18 @@ const Main = () => {
           translate={translate}
         />
       ) : null}
-      {clock === "true" ? (
+      {clockPanel.present ? (
         <Clock
+          panelProps={clockPanel.panelProps}
           textShadow={song.clockTextShadow}
           textSize={textSize}
           use24HourClock={use24HourClock}
           showSeconds={showSeconds}
         />
       ) : null}
-      {player === "true" ? (
+      {playerPanel.present ? (
         <Player
+          panelProps={playerPanel.panelProps}
           preview={pagesPreview}
           uiVolume={uiVolume}
           playerTextShadow={song.playerTextShadow}
@@ -318,8 +334,8 @@ const Main = () => {
           wpePaused={wpePaused}
         />
       ) : null}
-      {
-        showLyrics && (
+      {hasSongLyrics && lyricsPanel.present && (
+        <div className="lrc-container wallpaper-panel" {...lyricsPanel.panelProps}>
           <Lyrics
             key={song.id}
             song={song}
@@ -328,8 +344,8 @@ const Main = () => {
             lyricsDisplay={lyricsDisplay}
             textSize={textSize}
           />
-        )
-      }
+        </div>
+      )}
    </div>
   );
 };

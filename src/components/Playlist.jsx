@@ -57,8 +57,9 @@ const Playlist = (props) => {
   }, []);
 
   return (
-    <div className="playlist wallpaper-panel" style={{ fontSize: `${titleSize * props.textSize}rem` }}>
-      <div className="playlistNavigation playlist-tabs">
+    <div className="playlist wallpaper-panel" {...props.panelProps} style={{ fontSize: `${titleSize * props.textSize}rem` }}>
+      <div className="playlistNavigation playlist-tabs" data-mode={props.mode}>
+        <span className="playlist-tab-highlight" aria-hidden="true" />
         {[0, 1, 2].map((mode) => (
           <button type="button" key={mode} aria-pressed={props.mode === mode} onClick={() => onChangeMode(mode)}>
             {mode === 0 ? props.translate("default") : props.translate("playlistNumber", mode)}

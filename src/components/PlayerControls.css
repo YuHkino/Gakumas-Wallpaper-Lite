@@ -87,6 +87,7 @@
   height: 24px;
   margin: 0;
   border-radius: 12px;
+  corner-shape: var(--wallpaper-capsule-corner);
   background: transparent;
   cursor: pointer;
 }
@@ -95,13 +96,14 @@
 
 .dock-range::-webkit-slider-runnable-track {
   height: 7px;
-  border-radius: 6px;
+  border-radius: 3.5px;
+  corner-shape: var(--wallpaper-capsule-corner);
   background: var(--rail-background);
 }
 
 .dock-range::-moz-range-track {
   height: 7px;
-  border-radius: 6px;
+  border-radius: 3.5px;
   background: var(--rail-background);
 }
 
@@ -136,6 +138,7 @@
 .dock-range:enabled:active::-moz-range-thumb { transform: scale(1.35); }
 
 .volume-popover {
+  corner-shape: var(--wallpaper-capsule-corner);
   position: absolute;
   left: 50%;
   bottom: calc(100% + 9px);

@@ -1,8 +1,10 @@
 import React from "react";
 import { idols } from "../catalog";
+import usePanelPresence from "../usePanelPresence";
 
 export default function IdolFilter({ label, value, onChange }) {
   const [open, setOpen] = React.useState(false);
+  const dropdown = usePanelPresence(open);
   const [scrollEdges, setScrollEdges] = React.useState({ atTop: true, atBottom: true });
   const root = React.useRef(null);
   const trigger = React.useRef(null);
@@ -95,8 +97,8 @@ export default function IdolFilter({ label, value, onChange }) {
           <path d="m4 6 4 4 4-4" />
         </svg>
       </button>
-      {open && (
-        <div className="idol-filter-menu wallpaper-panel">
+      {dropdown.present && (
+        <div className="idol-filter-menu wallpaper-panel" {...dropdown.panelProps}>
           <div id={id} ref={menu} role="listbox" aria-label={label} className="idol-filter-options" onScroll={updateScrollEdges}>
             {options.map((option, index) => (
               <button

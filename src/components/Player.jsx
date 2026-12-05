@@ -191,7 +191,7 @@ const PlaybackPlayer = (props) => {
   const paused = userPaused || props.wpePaused;
 
   return (
-    <div className="player playback-dock">
+    <div className="player playback-dock" {...props.panelProps}>
       <p className="dock-title" style={{ fontSize: `${titleSize * props.textSize}rem` }}>{title}</p>
       <div className="dock-timeline">
         <span>{toReadableTime(trackProgress)}</span>
