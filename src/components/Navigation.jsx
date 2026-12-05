@@ -1,8 +1,11 @@
 import React from "react";
 import Optionbar, { SettingsIcon } from "./Optionbar";
+import CopyrightCredits from "./CopyrightCredits";
 
 const Navigation = (props) => {
   const [activate, setActivate] = React.useState(false);
+  const [aboutOpen, setAboutOpen] = React.useState(false);
+  const aboutTrigger = React.useRef(null);
   const menuId = React.useId();
   const [keyPress] = React.useState(() => new Audio());
   const onActivate = () => {
@@ -33,9 +36,20 @@ const Navigation = (props) => {
           visualizerHandler={props.visualizerHandler}
           changeSong={props.changeSong}
           lyricsHandler={props.lyricsHandler}
+          aboutLabel={props.language.startsWith("zh") ? "关于此壁纸" : "About this wallpaper"}
+          aboutRef={aboutTrigger}
+          onAbout={() => setAboutOpen(true)}
         />
       ) : null}
-
+      {aboutOpen && (
+        <CopyrightCredits
+          language={props.language}
+          onClose={() => {
+            setAboutOpen(false);
+            aboutTrigger.current?.focus();
+          }}
+        />
+      )}
     </div>
   );
 };

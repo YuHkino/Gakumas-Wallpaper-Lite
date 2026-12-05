@@ -45,6 +45,32 @@ test("Pages exposes covers, lyrics and playlist navigation without loading song 
     fireEvent.click(settings);
     expect(screen.getByRole("group", { name: "显示选项" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "频谱" })).toBeNull();
+
+    const about = screen.getByRole("button", { name: "关于此壁纸" });
+    expect(screen.getByRole("group", { name: "显示选项" }).lastElementChild).toBe(about);
+    expect(screen.queryByRole("button", { name: "版权与鸣谢" })).toBeNull();
+    fireEvent.click(about);
+    const credits = screen.getByRole("dialog", { name: "版权与鸣谢" });
+    expect(screen.getByRole("link", { name: "轻量版仓库" }).getAttribute("href")).toBe(
+      "https://github.com/YuHkino/Gakumas-Wallpaper-Lite",
+    );
+    expect(screen.getByRole("button", { name: "关闭" })).toBe(document.activeElement);
+    fireEvent.click(screen.getByRole("button", { name: "日本語" }));
+    expect(screen.getByRole("dialog", { name: "著作権・クレジット" }).getAttribute("lang")).toBe("ja");
+    expect(screen.getByRole("link", { name: "著作権・免責事項の全文" }).getAttribute("href")).toBe("./DISCLAIMER.md");
+    fireEvent.click(screen.getByRole("button", { name: "한국어" }));
+    expect(screen.getByRole("dialog", { name: "저작권 및 제작진" }).getAttribute("lang")).toBe("ko");
+    expect(screen.getByRole("button", { name: "한국어" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "English" }));
+    expect(screen.getByRole("dialog", { name: "Copyright & Credits" })).toBe(credits);
+    fireEvent.click(screen.getByRole("button", { name: "简体中文" }));
+    fireEvent.keyDown(credits, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(about).toBe(document.activeElement);
+
+    fireEvent.click(about);
+    fireEvent.click(screen.getByRole("dialog", { name: "版权与鸣谢" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     const lyricsMenuButton = screen.getByRole("button", { name: "歌词", exact: true });
     fireEvent.click(lyricsMenuButton);
     expect(container.querySelector(".lrc-container")).toBeNull();

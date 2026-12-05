@@ -8,6 +8,7 @@ const icons = {
   player: <><path d="M4.3 14v-2a7.7 7.7 0 0 1 15.4 0v2" /><rect x="4.3" y="12.5" width="4" height="6.5" rx="1.6" /><rect x="15.7" y="12.5" width="4" height="6.5" rx="1.6" /></>,
   playlist: <><path d="M9 6h11M9 12h11M9 18h11" /><path d="M4.5 6h.1m-.1 6h.1m-.1 6h.1" strokeWidth="2.6" /></>,
   lyrics: <path d="M5 6h14M5 10h11M5 14h14M5 18h8" />,
+  info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5m0-8h.01" /></>,
 };
 
 export function SettingsIcon({ name }) {
@@ -27,6 +28,7 @@ export default function Optionbar(props) {
     ["player", "播放器", props.playerHandler],
     ["playlist", "歌单", props.playlistHandler],
     ["lyrics", "歌词", props.lyricsHandler],
+    ["info", props.aboutLabel, props.onAbout, { ref: props.aboutRef, "aria-haspopup": "dialog" }],
   ];
 
   const activate = (action) => {
@@ -38,8 +40,16 @@ export default function Optionbar(props) {
 
   return (
     <div className="optionBar wallpaper-panel" id={props.id} role="group" aria-label="显示选项">
-      {items.filter(([, , action]) => action).map(([icon, label, action]) => (
-        <button type="button" className="optionIcon" aria-label={label} title={label} onClick={() => activate(action)} key={icon}>
+      {items.filter(([, , action]) => action).map(([icon, label, action, buttonProps]) => (
+        <button
+          type="button"
+          className="optionIcon"
+          aria-label={label}
+          title={label}
+          onClick={() => activate(action)}
+          key={icon}
+          {...buttonProps}
+        >
           <SettingsIcon name={icon} />
         </button>
       ))}
